@@ -1,0 +1,49 @@
+name: Claude Code
+
+# Issue本文・タイトル、またはコメントに「@claude」と書くと Claude Code が作業します。
+# Meta Muse から GitHub 接続機能で Issue を作る使い方を想定しています。
+
+on:
+  issues:
+    types: [opened, assigned]
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+
+jobs:
+  claude:
+    # 公開リポジトリなので、リポジトリの持ち主が書いたものにだけ反応させる
+    if: |
+      github.event.sender.login == github.repository_owner && (
+        (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude'))) ||
+        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+        (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude'))
+      )
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          # どちらか一方の Secret を登録してください
+          #   Pro / Max プラン: CLAUDE_CODE_OAUTH_TOKEN（claude setup-token で発行）
+          #   API 従量課金:     ANTHROPIC_API_KEY
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # 1回の依頼で使いすぎないよう上限を設定
+          claude_args: |
+            --max-turns 30
