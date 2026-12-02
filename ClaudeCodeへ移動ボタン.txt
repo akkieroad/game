@@ -1,0 +1,27 @@
+【Claude Code へ移動ボタン（ブックマークレット）】
+
+■ できること
+チャット画面で選んだ文章をコピーして、Claude Code を新しいタブで開きます。
+何も選んでいないときは、Claude Code を開くだけです。
+
+■ 登録のしかた（パソコンの Chrome の場合）
+1. ブックマークバーを表示する（Windows は Ctrl+Shift+B、Mac は Command+Shift+B）
+2. ブックマークバーの上で右クリックして「ページを追加」を選ぶ
+3. 「名前」に「Claude Codeへ」と入力する
+4. 「URL」に、下の「ここから」と「ここまで」の間の1行をそのまま貼り付ける
+5. 保存する
+
+――――― ここから ―――――
+javascript:(function(){var t=String(window.getSelection()||'');function go(){window.open('https://claude.ai/code','_blank');}if(!t){go();return;}function fb(){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(a);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(go,function(){fb();go();});}else{fb();go();}})();
+――――― ここまで ―――――
+
+■ 使い方
+1. チャット画面で、引き継ぎたい文章をマウスで選ぶ
+   （おすすめ：先にチャットで「この内容をClaude Codeに渡す指示文にまとめて」と頼み、出てきた文を選ぶ）
+2. ブックマークバーの「Claude Codeへ」を押す
+3. 開いた Claude Code の入力欄に貼り付ける（Windows は Ctrl+V、Mac は Command+V）
+
+■ 注意
+・パソコンのブラウザ専用です。スマホアプリでは使えません。
+・初回は、ブラウザがポップアップやクリップボードの許可を求めることがあります。その場合は「許可」を選んでください。
+・新しいタブが開かないときは、アドレスバー右端のポップアップブロックの表示から claude.ai を許可してください。
